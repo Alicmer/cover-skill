@@ -6,17 +6,22 @@
 
 [English](README.md)
 
-cover-skill 是一个 Agent Skill，外加一个本地渲染器。输入标题、平台尺寸和风格，输出 PNG。字体使用 Noto Sans SC 与 Noto Serif SC，标题会自动断行，并避开各平台的安全区。
+cover-skill 是一个 Agent Skill，外加一个本地渲染器。输入标题、平台尺寸和风格，输出 PNG。标题使用仓库内的中文展示字体，会自动断行，并避开各平台的安全区。也可以垫一张照片。
 
 ## 安装
 
+仓库发布到 Alicmer 之后，用 skills CLI 安装：
+
 ```bash
-npx skills add cover-skill
+npx skills add Alicmer/cover-skill
 ```
 
-如果是本地目录，先进入本仓库再安装渲染依赖：
+这条命令会获取 GitHub 仓库并安装 `SKILL.md`。仓库尚未公开，或命令访问不到 GitHub 时，先克隆再从本地目录安装：
 
 ```bash
+git clone https://github.com/Alicmer/cover-skill.git
+cd cover-skill
+npx skills add .
 npm install
 npx playwright install chromium
 ```
@@ -55,6 +60,29 @@ node bin/cover-skill.js sizes
 
 教程和清单用 `--items "第一步|第二步|第三步"`。测评封面用 `--score 9.2`。
 
+照片可以铺满画布，也可以放进画框。`--avatar` 会加上圆形头像：
+
+```bash
+node bin/cover-skill.js render \
+  --title "把复杂的事讲清楚" \
+  --subtitle "一张照片，也能把标题放稳" \
+  --size xhs \
+  --style editorial \
+  --image ./photo.jpg \
+  --avatar ./avatar.png \
+  --out cover.png
+
+node bin/cover-skill.js render \
+  --title "先把标题写短" \
+  --size xhs \
+  --style impact \
+  --image ./photo.jpg \
+  --image-fit framed \
+  --out cover-framed.png
+```
+
+渲染器会在照片上加一层遮罩，保证标题能读清。
+
 ## 尺寸
 
 | 参数 | 像素 | 平台 |
@@ -91,6 +119,12 @@ node bin/cover-skill.js sizes
 
 ![动态样张](gallery/showcase.gif)
 
+照片样张使用 `scripts/make_placeholders.py` 生成的占位图。它们是原创图形，不是真人或实景照片，许可证与本项目相同，均为 MIT。说明见 `gallery/placeholders/LICENSE.txt`。
+
+| 铺满照片和头像 | 画框照片 |
+| --- | --- |
+| ![照片封面](gallery/photo/editorial-photo.png) | ![画框封面](gallery/photo/impact-photo-framed.png) |
+
 重新生成样张：`npm run gallery`。
 
 ## 模板
@@ -103,8 +137,8 @@ node bin/cover-skill.js sizes
 
 ## 字体
 
-仓库内附带 Noto Sans SC 与 Noto Serif SC，许可证为 SIL Open Font License 1.1。说明见 [fonts/README.md](fonts/README.md) 和 `licenses/`。OFL 允许把字体随本软件一起再分发。
+标题使用可再分发的展示字体，比正文更重：站酷庆科黄油体、站酷小薇体、马善政毛笔楷书、刘建毛草。Noto Sans SC 与 Noto Serif SC 继续用于副标题和缺字回退。六套字体都是 SIL Open Font License 1.1。说明见 [fonts/README.md](fonts/README.md) 和 `licenses/`。OFL 允许把字体随本软件一起再分发。
 
 ## 许可证
 
-MIT。附带字体仍遵循 SIL Open Font License 1.1。
+MIT。附带字体仍遵循 SIL Open Font License 1.1。样张占位图是原创图形，同样按 MIT 提供。

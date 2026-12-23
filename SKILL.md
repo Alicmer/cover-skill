@@ -5,7 +5,7 @@ description: Render ready-to-post Chinese typography covers and posters for Xiao
 
 # cover-skill
 
-Turn a title into a finished cover PNG. Rendering is local: HTML/CSS, bundled Noto Sans SC and Noto Serif SC, and a headless browser. No paid API.
+Turn a title into a finished cover PNG. Rendering is local: HTML/CSS, bundled Chinese display fonts, and a headless browser. No paid API.
 
 ## When to use
 
@@ -43,6 +43,9 @@ Useful options:
 - `--subtitle`, `--kicker`, `--brand`, `--meta`
 - `--items "第一步|第二步|第三步"` for `tutorial`, `checklist`, and `howto`
 - `--score 9.2` for `review`, or a short stat such as `3×` for `brief`
+- `--image path.jpg` for a background photo. Default is full-bleed with a readable scrim.
+- `--image-fit framed` to inset the photo in a frame
+- `--avatar path.png` for a circular portrait
 - `--size`: `xhs`, `douyin`, `bilibili`, `wechat`, `wechat-wide`, `square`
 - `--style`: one template id from `node bin/cover-skill.js list`
 

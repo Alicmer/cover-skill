@@ -19,7 +19,7 @@
   "scripts": {
     "render": "node ./bin/cover-skill.js render",
     "batch": "node ./bin/cover-skill.js batch",
-    "gallery": "node ./scripts/gallery.mjs",
+    "gallery": "python3 ./scripts/make_placeholders.py && node ./scripts/gallery.mjs",
     "test": "node --test test/*.test.js"
   },
   "engines": {

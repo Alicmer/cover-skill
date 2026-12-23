@@ -56,6 +56,45 @@ for (const [size, style] of sizeDemo) {
   });
 }
 
+const placeholderRun = spawnSync("python3", [path.join(root, "scripts", "make_placeholders.py")], { stdio: "inherit" });
+if (placeholderRun.status !== 0) process.exit(placeholderRun.status || 1);
+
+const placeholders = path.join(gallery, "placeholders");
+const photoDir = path.join(gallery, "photo");
+fs.mkdirSync(photoDir, { recursive: true });
+const studio = path.join(placeholders, "studio.jpg");
+const cool = path.join(placeholders, "cool.jpg");
+const avatar = path.join(placeholders, "avatar.png");
+if (fs.existsSync(studio) && fs.existsSync(avatar)) {
+  jobs.push({
+    style: "editorial",
+    size: "xhs",
+    title: "把复杂的事讲清楚",
+    subtitle: "一张照片，也能把标题放稳",
+    kicker: "照片封面",
+    brand: "COVER SKILL",
+    meta: "PHOTO",
+    image: studio,
+    avatar,
+    imageFit: "full",
+    out: path.join(photoDir, "editorial-photo.png"),
+  });
+}
+if (fs.existsSync(cool)) {
+  jobs.push({
+    style: "impact",
+    size: "xhs",
+    title: "先把标题写短",
+    subtitle: "照片做底，字要压得住",
+    kicker: "别再绕了",
+    brand: "IMPACT",
+    meta: "FRAME",
+    image: cool,
+    imageFit: "framed",
+    out: path.join(photoDir, "impact-photo-framed.png"),
+  });
+}
+
 const results = await renderJobs(jobs);
 for (const result of results) {
   process.stdout.write(`${result.out} ${result.width}x${result.height}\n`);

@@ -93,7 +93,7 @@ export const TEMPLATES = [
     tags: ["review"],
     sample: {
       kicker: "两周实测",
-      title: "这台显示器值不值",
+      title: "这台显示器\n值不值",
       subtitle: "色彩、接口和桌面占用",
       score: "9.2",
       brand: "REVIEW",
@@ -416,13 +416,81 @@ export const TEMPLATES = [
     tags: ["magazine", "retro"],
     sample: {
       kicker: "今日封面",
-      title: "标题决定点开",
+      title: "标题决定\n点开",
       subtitle: "头版只放一件事",
       brand: "晨报",
       meta: "12月23日",
     },
   },
 ];
+
+/** Display faces. Noto stays the fallback when a glyph is missing. */
+const FACE = {
+  editorial: "xiaowei",
+  swiss: "qingke",
+  impact: "qingke",
+  tutorial: "sans",
+  checklist: "sans",
+  review: "qingke",
+  howto: "sans",
+  christmas: "xiaowei",
+  newyear: "qingke",
+  spring: "xiaowei",
+  minimal: "xiaowei",
+  magazine: "xiaowei",
+  retro: "xiaowei",
+  tech: "qingke",
+  cute: "qingke",
+  neon: "qingke",
+  kraft: "mashan",
+  duotone: "qingke",
+  quote: "liujian",
+  brief: "qingke",
+  film: "xiaowei",
+  memphis: "qingke",
+  inkwash: "mashan",
+  brutal: "qingke",
+  aurora: "qingke",
+  newsprint: "serif",
+};
+
+/** Extra title size for covers that must read as thumbnails. */
+const TITLE_SCALE = {
+  editorial: 1.16,
+  swiss: 1.08,
+  impact: 1.1,
+  tutorial: 1.06,
+  checklist: 1.04,
+  review: 1.06,
+  howto: 1.06,
+  christmas: 1.22,
+  newyear: 1.12,
+  spring: 1.14,
+  minimal: 1.2,
+  magazine: 1.08,
+  retro: 1.06,
+  tech: 1.16,
+  cute: 1.1,
+  neon: 1.12,
+  kraft: 1.04,
+  duotone: 1.08,
+  quote: 1.1,
+  brief: 1.04,
+  film: 1.08,
+  memphis: 1.08,
+  inkwash: 1.06,
+  brutal: 1.1,
+  aurora: 1.18,
+  newsprint: 1.1,
+};
+
+for (const template of TEMPLATES) {
+  template.face = FACE[template.id] || template.family;
+  template.titleScale = TITLE_SCALE[template.id] || 1.06;
+  if (template.face === "sans" || template.face === "serif") {
+    template.weight = Math.max(template.weight, 800);
+  }
+}
 
 const BY_ID = new Map(TEMPLATES.map((item) => [item.id, item]));
 

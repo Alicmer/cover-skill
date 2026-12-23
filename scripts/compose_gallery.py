@@ -2,6 +2,7 @@
 """Build the README hero grid, a size strip, and a short showcase GIF."""
 
 from pathlib import Path
+import math
 import subprocess
 
 from PIL import Image, ImageDraw, ImageFont
@@ -108,10 +109,44 @@ def showcase_gif():
     frames.rmdir()
 
 
+def contact_sheet():
+    names = sorted(path.stem for path in TEMPLATES.glob("*.png"))
+    # Keep the template order used by the renderer, not alphabetical order.
+    order = [
+        "editorial", "swiss", "impact", "tutorial", "checklist", "review",
+        "howto", "christmas", "newyear", "spring", "minimal", "magazine",
+        "retro", "tech", "cute", "neon", "kraft", "duotone", "quote", "brief",
+        "film", "memphis", "inkwash", "brutal", "aurora", "newsprint",
+    ]
+    names = [name for name in order if name in set(names)]
+    cols = 6
+    rows = math.ceil(len(names) / cols)
+    thumb_w, thumb_h = 248, 332
+    pad, label_h = 16, 32
+    sheet = Image.new(
+        "RGB",
+        (cols * thumb_w + (cols + 1) * pad, rows * (thumb_h + label_h) + (rows + 1) * pad),
+        "#141414",
+    )
+    draw = ImageDraw.Draw(sheet)
+    label_font = font(18)
+    for i, name in enumerate(names):
+        im = Image.open(TEMPLATES / f"{name}.png").convert("RGB")
+        im.thumbnail((thumb_w, thumb_h))
+        r, c = divmod(i, cols)
+        x = pad + c * (thumb_w + pad)
+        y = pad + r * (thumb_h + label_h + pad)
+        sheet.paste(im, (x + (thumb_w - im.width) // 2, y))
+        draw.text((x, y + thumb_h + 6), name, fill="#d9d3c7", font=label_font)
+    sheet.save(GALLERY / "contact-sheet.png", optimize=True)
+
+
 if __name__ == "__main__":
     hero()
     size_strip()
     showcase_gif()
+    contact_sheet()
     print(GALLERY / "hero.png")
     print(GALLERY / "sizes.png")
     print(GALLERY / "showcase.gif")
+    print(GALLERY / "contact-sheet.png")

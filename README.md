@@ -6,17 +6,22 @@ Local Chinese covers and posters for Xiaohongshu, Douyin, Bilibili, and WeChat �
 
 [中文说明](README.zh-CN.md)
 
-cover-skill is an Agent Skill plus a small renderer. Give it a title, a platform size, and a style. It writes a PNG with Noto Sans SC or Noto Serif SC, automatic Chinese line breaks, and safe areas for each platform.
+cover-skill is an Agent Skill plus a small renderer. Give it a title, a platform size, and a style. It writes a PNG with bundled Chinese display fonts, automatic line breaks, and safe areas for each platform. An optional photo can sit behind the title.
 
 ## Install
 
+After the repository is published under Alicmer, install the skill with the skills CLI:
+
 ```bash
-npx skills add cover-skill
+npx skills add Alicmer/cover-skill
 ```
 
-From a local clone, install the skill from this directory, then install the renderer:
+That command clones the GitHub repository and installs `SKILL.md`. Until the repo is public, or if the CLI cannot reach GitHub, clone it and install from the local directory:
 
 ```bash
+git clone https://github.com/Alicmer/cover-skill.git
+cd cover-skill
+npx skills add .
 npm install
 npx playwright install chromium
 ```
@@ -55,6 +60,29 @@ node bin/cover-skill.js sizes
 
 Tutorial and checklist covers take steps with `--items "第一步|第二步|第三步"`. Review covers take `--score 9.2`.
 
+A photo can fill the canvas, or sit in a frame. `--avatar` adds a circular portrait:
+
+```bash
+node bin/cover-skill.js render \
+  --title "把复杂的事讲清楚" \
+  --subtitle "一张照片，也能把标题放稳" \
+  --size xhs \
+  --style editorial \
+  --image ./photo.jpg \
+  --avatar ./avatar.png \
+  --out cover.png
+
+node bin/cover-skill.js render \
+  --title "先把标题写短" \
+  --size xhs \
+  --style impact \
+  --image ./photo.jpg \
+  --image-fit framed \
+  --out cover-framed.png
+```
+
+The renderer lays a scrim over the photo so the title stays readable.
+
 ## Sizes
 
 | Size | Pixels | Platform |
@@ -91,6 +119,12 @@ Every template, rendered at Xiaohongshu 3:4:
 
 ![Showcase](gallery/showcase.gif)
 
+Photo samples use procedural placeholders from `scripts/make_placeholders.py`. They are original drawings, not photographs of a person or a place, and they are MIT licensed with the rest of the project. See `gallery/placeholders/LICENSE.txt`.
+
+| Full-bleed photo and avatar | Framed photo |
+| --- | --- |
+| ![editorial photo](gallery/photo/editorial-photo.png) | ![impact framed photo](gallery/photo/impact-photo-framed.png) |
+
 Rebuild the gallery with `npm run gallery`.
 
 ## Templates
@@ -103,8 +137,8 @@ Most cover skills either prompt an image model or lay out a Xiaohongshu carousel
 
 ## Fonts
 
-Noto Sans SC and Noto Serif SC are bundled under the SIL Open Font License 1.1. See [fonts/README.md](fonts/README.md) and `licenses/`. The OFL allows redistribution with this software.
+Titles use openly licensed display faces so they can sit heavier than a text font: ZCOOL QingKe HuangYou, ZCOOL XiaoWei, Ma Shan Zheng, and Liu Jian Mao Cao. Noto Sans SC and Noto Serif SC stay bundled for body text and missing glyphs. All six are under the SIL Open Font License 1.1. See [fonts/README.md](fonts/README.md) and `licenses/`. The OFL allows redistribution with this software.
 
 ## License
 
-MIT. The bundled fonts stay under the SIL Open Font License 1.1.
+MIT. The bundled fonts stay under the SIL Open Font License 1.1. Gallery placeholders are original MIT drawings.

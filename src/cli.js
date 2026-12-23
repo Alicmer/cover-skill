@@ -60,6 +60,9 @@ Options:
   --sizes         Comma-separated sizes, or all
   --out           Output PNG path
   --out-dir       Output directory for batch
+  --image         Optional background photo, jpg/png/webp
+  --image-fit     full (default) or framed
+  --avatar        Optional portrait, drawn as a circle
   --debug-safe    Draw the safe-area guide
 `;
 }
@@ -73,6 +76,9 @@ function specFromArgs(args) {
     brand: args.brand,
     meta: args.meta,
     score: args.score,
+    image: args.image && args.image !== true ? args.image : "",
+    avatar: args.avatar && args.avatar !== true ? args.avatar : "",
+    imageFit: args["image-fit"] && args["image-fit"] !== true ? args["image-fit"] : "full",
     debugSafe: Boolean(args["debug-safe"]),
   };
 }

@@ -30,6 +30,13 @@ export async function launchBrowser() {
   return chromium.launch(options);
 }
 
+function mediaUrl(file, label) {
+  if (!file) return "";
+  const resolved = path.resolve(String(file));
+  if (!fs.existsSync(resolved)) throw new Error(`${label} not found: ${file}`);
+  return pathToFileURL(resolved).href;
+}
+
 function normalizeSpec(input) {
   const title = String(input.title || "").trim();
   if (!title) throw new Error("A title is required.");
@@ -39,6 +46,10 @@ function normalizeSpec(input) {
         .split("|")
         .map((item) => item.trim())
         .filter(Boolean);
+  const imageFit = String(input.imageFit || "full").trim().toLowerCase();
+  if (imageFit !== "full" && imageFit !== "framed") {
+    throw new Error(`Unknown image fit "${input.imageFit}". Use full or framed.`);
+  }
   return {
     title,
     subtitle: String(input.subtitle || "").trim(),
@@ -47,6 +58,9 @@ function normalizeSpec(input) {
     meta: String(input.meta || "").trim(),
     score: String(input.score || "").trim(),
     items,
+    imageUrl: mediaUrl(input.image, "Background image"),
+    avatarUrl: mediaUrl(input.avatar, "Avatar"),
+    imageFit,
   };
 }
 
