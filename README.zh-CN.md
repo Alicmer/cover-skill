@@ -141,6 +141,8 @@ node bin/cover-skill.js render \
 
 - [recap-skill](https://github.com/Alicmer/recap-skill) — 把笔记、Markdown 或 CSV 做成可滚动的回顾页、长图和社交卡片。
 - [repo-launch-kit](https://github.com/Alicmer/repo-launch-kit) — 生成 README 横幅、社交预览卡片、终端演示 GIF，以及中英双语发布草稿。
+- [carousel-skill](https://github.com/Alicmer/carousel-skill) — 把一份提纲做成小红书风格的多图轮播：一张封面，加上内容页。
+- [deck-skill](https://github.com/Alicmer/deck-skill) — 把一份 Markdown 提纲做成 16:9 演示幻灯片，导出每页 PNG 和整套 PDF。
 
 ## 许可证
 

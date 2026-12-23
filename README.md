@@ -141,6 +141,8 @@ Titles use openly licensed display faces so they can sit heavier than a text fon
 
 - [recap-skill](https://github.com/Alicmer/recap-skill) — turns notes, Markdown, or a CSV into a scroll-driven recap page, a long share image, and social cards.
 - [repo-launch-kit](https://github.com/Alicmer/repo-launch-kit) — generates README banners, social preview cards, a terminal demo GIF, and bilingual launch drafts.
+- [carousel-skill](https://github.com/Alicmer/carousel-skill) — one outline turned into a Xiaohongshu-style multi-image carousel, a cover plus content slides.
+- [deck-skill](https://github.com/Alicmer/deck-skill) — a Markdown outline turned into a designed 16:9 slide deck, with PNG slides and a PDF.
 
 ## License
 
