@@ -10,13 +10,11 @@ cover-skill is an Agent Skill plus a small renderer. Give it a title, a platform
 
 ## Install
 
-After the repository is published under Alicmer, install the skill with the skills CLI:
-
 ```bash
 npx skills add Alicmer/cover-skill
 ```
 
-That command clones the GitHub repository and installs `SKILL.md`. Until the repo is public, or if the CLI cannot reach GitHub, clone it and install from the local directory:
+That command clones the GitHub repository and installs `SKILL.md`. If the CLI cannot reach GitHub, clone it and install from the local directory:
 
 ```bash
 git clone https://github.com/Alicmer/cover-skill.git
@@ -138,6 +136,11 @@ Most cover skills either prompt an image model or lay out a Xiaohongshu carousel
 ## Fonts
 
 Titles use openly licensed display faces so they can sit heavier than a text font: ZCOOL QingKe HuangYou, ZCOOL XiaoWei, Ma Shan Zheng, and Liu Jian Mao Cao. Noto Sans SC and Noto Serif SC stay bundled for body text and missing glyphs. All six are under the SIL Open Font License 1.1. See [fonts/README.md](fonts/README.md) and `licenses/`. The OFL allows redistribution with this software.
+
+## Related projects
+
+- [recap-skill](https://github.com/Alicmer/recap-skill) — turns notes, Markdown, or a CSV into a scroll-driven recap page, a long share image, and social cards.
+- [repo-launch-kit](https://github.com/Alicmer/repo-launch-kit) — generates README banners, social preview cards, a terminal demo GIF, and bilingual launch drafts.
 
 ## License
 

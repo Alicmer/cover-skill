@@ -10,13 +10,11 @@ cover-skill 是一个 Agent Skill，外加一个本地渲染器。输入标题�
 
 ## 安装
 
-仓库发布到 Alicmer 之后，用 skills CLI 安装：
-
 ```bash
 npx skills add Alicmer/cover-skill
 ```
 
-这条命令会获取 GitHub 仓库并安装 `SKILL.md`。仓库尚未公开，或命令访问不到 GitHub 时，先克隆再从本地目录安装：
+这条命令会获取 GitHub 仓库并安装 `SKILL.md`。命令访问不到 GitHub 时，先克隆再从本地目录安装：
 
 ```bash
 git clone https://github.com/Alicmer/cover-skill.git
@@ -138,6 +136,11 @@ node bin/cover-skill.js render \
 ## 字体
 
 标题使用可再分发的展示字体，比正文更重：站酷庆科黄油体、站酷小薇体、马善政毛笔楷书、刘建毛草。Noto Sans SC 与 Noto Serif SC 继续用于副标题和缺字回退。六套字体都是 SIL Open Font License 1.1。说明见 [fonts/README.md](fonts/README.md) 和 `licenses/`。OFL 允许把字体随本软件一起再分发。
+
+## 相关项目
+
+- [recap-skill](https://github.com/Alicmer/recap-skill) — 把笔记、Markdown 或 CSV 做成可滚动的回顾页、长图和社交卡片。
+- [repo-launch-kit](https://github.com/Alicmer/repo-launch-kit) — 生成 README 横幅、社交预览卡片、终端演示 GIF，以及中英双语发布草稿。
 
 ## 许可证
 
