@@ -56,16 +56,13 @@ for (const [size, style] of sizeDemo) {
   });
 }
 
-const placeholderRun = spawnSync("python3", [path.join(root, "scripts", "make_placeholders.py")], { stdio: "inherit" });
-if (placeholderRun.status !== 0) process.exit(placeholderRun.status || 1);
-
-const placeholders = path.join(gallery, "placeholders");
+const photos = path.join(gallery, "photos");
 const photoDir = path.join(gallery, "photo");
 fs.mkdirSync(photoDir, { recursive: true });
-const studio = path.join(placeholders, "studio.jpg");
-const cool = path.join(placeholders, "cool.jpg");
-const avatar = path.join(placeholders, "avatar.png");
-if (fs.existsSync(studio) && fs.existsSync(avatar)) {
+const desk = path.join(photos, "desk.jpg");
+const library = path.join(photos, "library.jpg");
+const portrait = path.join(photos, "portrait.jpg");
+if (fs.existsSync(desk) && fs.existsSync(portrait)) {
   jobs.push({
     style: "editorial",
     size: "xhs",
@@ -74,13 +71,13 @@ if (fs.existsSync(studio) && fs.existsSync(avatar)) {
     kicker: "照片封面",
     brand: "COVER SKILL",
     meta: "PHOTO",
-    image: studio,
-    avatar,
+    image: desk,
+    avatar: portrait,
     imageFit: "full",
     out: path.join(photoDir, "editorial-photo.png"),
   });
 }
-if (fs.existsSync(cool)) {
+if (fs.existsSync(library)) {
   jobs.push({
     style: "impact",
     size: "xhs",
@@ -89,7 +86,7 @@ if (fs.existsSync(cool)) {
     kicker: "别再绕了",
     brand: "IMPACT",
     meta: "FRAME",
-    image: cool,
+    image: library,
     imageFit: "framed",
     out: path.join(photoDir, "impact-photo-framed.png"),
   });

@@ -136,7 +136,7 @@ export function decorFor(styleId) {
         </svg>
         <div class="seal">春</div>`;
     case "minimal":
-      return `<div class="min-line"></div><div class="min-block"></div>`;
+      return `<div class="min-line"></div>`;
     case "magazine":
       return `<div class="mag-block"></div><div class="mag-mast">COVER</div>`;
     case "retro":

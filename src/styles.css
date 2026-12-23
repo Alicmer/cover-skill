@@ -467,20 +467,11 @@ html, body {
   height: 4px;
   background: #1a1a1a;
 }
-.style-minimal .min-block {
-  inset: auto;
-  right: 0;
-  bottom: 0;
-  width: 34%;
-  height: 18%;
-  background: #1a1a1a;
-}
 .style-minimal .main { justify-content: flex-end; padding-bottom: 10%; }
 .style-minimal .kicker, .style-minimal .brand { color: #6f6b66; letter-spacing: 0.22em; }
 .style-minimal .subtitle { color: #5c5854; }
 .style-minimal .title { letter-spacing: 0.01em; }
-.style-minimal .foot { position: relative; z-index: 2; }
-.style-minimal .meta { color: #f4f1ea; }
+.style-minimal .foot { border-top: 1px solid rgba(26, 26, 26, 0.18); padding-top: 16px; }
 
 /* ---------- magazine ---------- */
 .style-magazine { --bg: #f4f0e8; --ink: #161616; --font: "Noto Serif SC", serif; }
@@ -919,7 +910,6 @@ html, body {
 .orient-banner .sticker,
 .orient-banner .doodle,
 .orient-banner .ed-index,
-.orient-banner .min-block,
 .orient-banner .aurora-orb { display: none; }
 .orient-banner .mag-block { width: 34%; height: 100%; right: 0; left: auto; }
 .orient-banner .howto-band { width: 18px; height: 100%; right: auto; }
@@ -980,7 +970,8 @@ html, body {
 /* Photo backgrounds. Scrim keeps the title readable on any picture. */
 .has-photo .wash { opacity: 0.18; }
 .has-photo .impact-slash,
-.has-photo .ed-index { display: none; }
+.has-photo .ed-index,
+.has-photo .ed-bar { display: none; }
 .has-photo .title { padding-right: 0.12em; }
 .has-photo .photo-full { inset: 0; }
 .has-photo .photo-framed {

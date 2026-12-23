@@ -119,7 +119,7 @@ node bin/cover-skill.js render \
 
 ![动态样张](gallery/showcase.gif)
 
-照片样张使用 `scripts/make_placeholders.py` 生成的占位图。它们是原创图形，不是真人或实景照片，许可证与本项目相同，均为 MIT。说明见 `gallery/placeholders/LICENSE.txt`。
+照片样张使用可公开使用的实拍图。书桌和图书馆照片为 CC0。头像裁切来自 Shixart1985 的 CC BY 2.0 肖像。来源和署名见 [gallery/photos/ATTRIBUTION.md](gallery/photos/ATTRIBUTION.md)。
 
 | 铺满照片和头像 | 画框照片 |
 | --- | --- |
@@ -141,4 +141,4 @@ node bin/cover-skill.js render \
 
 ## 许可证
 
-MIT。附带字体仍遵循 SIL Open Font License 1.1。样张占位图是原创图形，同样按 MIT 提供。
+MIT。附带字体仍遵循 SIL Open Font License 1.1。样张照片沿用 [gallery/photos/ATTRIBUTION.md](gallery/photos/ATTRIBUTION.md) 中的原许可证。

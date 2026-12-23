@@ -24,5 +24,5 @@ Bundled fonts are not covered by the MIT license. Noto Sans SC, Noto Serif SC,
 ZCOOL QingKe HuangYou, ZCOOL XiaoWei, Ma Shan Zheng, and Liu Jian Mao Cao
 are licensed under the SIL Open Font License 1.1. See licenses/.
 
-Gallery placeholder images in gallery/placeholders/ are original procedural
-drawings generated for this project and are covered by the MIT license.
+Sample photographs in gallery/photos/ are not covered by the MIT license.
+Their authors and licenses are listed in gallery/photos/ATTRIBUTION.md.

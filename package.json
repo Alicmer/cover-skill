@@ -4,6 +4,14 @@
   "description": "Local Agent Skill and renderer for Chinese-typography covers and posters.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alicmer/cover-skill.git"
+  },
+  "homepage": "https://github.com/Alicmer/cover-skill",
+  "bugs": {
+    "url": "https://github.com/Alicmer/cover-skill/issues"
+  },
   "bin": {
     "cover-skill": "./bin/cover-skill.js"
   },
@@ -19,7 +27,7 @@
   "scripts": {
     "render": "node ./bin/cover-skill.js render",
     "batch": "node ./bin/cover-skill.js batch",
-    "gallery": "python3 ./scripts/make_placeholders.py && node ./scripts/gallery.mjs",
+    "gallery": "node ./scripts/gallery.mjs",
     "test": "node --test test/*.test.js"
   },
   "engines": {

@@ -119,11 +119,11 @@ Every template, rendered at Xiaohongshu 3:4:
 
 ![Showcase](gallery/showcase.gif)
 
-Photo samples use procedural placeholders from `scripts/make_placeholders.py`. They are original drawings, not photographs of a person or a place, and they are MIT licensed with the rest of the project. See `gallery/placeholders/LICENSE.txt`.
+Photo samples use openly licensed photographs. The desk and library pictures are CC0. The avatar crop is from a CC BY 2.0 portrait by Shixart1985. Sources and credits are in [gallery/photos/ATTRIBUTION.md](gallery/photos/ATTRIBUTION.md).
 
 | Full-bleed photo and avatar | Framed photo |
 | --- | --- |
-| ![editorial photo](gallery/photo/editorial-photo.png) | ![impact framed photo](gallery/photo/impact-photo-framed.png) |
+| ![editorial photo cover](gallery/photo/editorial-photo.png) | ![impact framed photo cover](gallery/photo/impact-photo-framed.png) |
 
 Rebuild the gallery with `npm run gallery`.
 
@@ -141,4 +141,4 @@ Titles use openly licensed display faces so they can sit heavier than a text fon
 
 ## License
 
-MIT. The bundled fonts stay under the SIL Open Font License 1.1. Gallery placeholders are original MIT drawings.
+MIT. The bundled fonts stay under the SIL Open Font License 1.1. Sample photographs keep the licenses listed in [gallery/photos/ATTRIBUTION.md](gallery/photos/ATTRIBUTION.md).
